@@ -1,13 +1,18 @@
-import { NextResponse } from 'next/server';
-import { connectDB } from '@/lib/mongodb';
-import { Alert } from '@/models/Alert';
+import { NextResponse } from "next/server";
 
 export async function GET() {
-  try {
-    await connectDB();
-    const alerts = await Alert.find().sort({ date: -1 });
-    return NextResponse.json(alerts);
-  } catch (error) {
-    return NextResponse.json({ error: "Erreur de connexion" }, { status: 500 });
-  }
+  return NextResponse.json([
+    {
+      culture: "Maïs",
+      maladie: "Chenilles légionnaires",
+      niveau: "élevé",
+      message: "Surveillez les feuilles et appliquez un traitement adapté.",
+    },
+    {
+      culture: "Riz",
+      maladie: "Pyriculariose",
+      niveau: "moyen",
+      message: "Risque élevé en période humide.",
+    },
+  ]);
 }
