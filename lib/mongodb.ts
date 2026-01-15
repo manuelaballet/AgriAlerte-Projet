@@ -1,12 +1,10 @@
-import mongoose from 'mongoose';
+import { MongoClient } from "mongodb";
 
-const MONGODB_URI = process.env.MONGODB_URI || "";
+const uri = process.env.MONGODB_URI as string;
 
-if (!MONGODB_URI) {
-  throw new Error("Veuillez définir la variable MONGODB_URI dans .env.local");
-}
+if (!uri) throw new Error("Please define MONGODB_URI");
 
-export const connectDB = async () => {
-  if (mongoose.connection.readyState >= 1) return;
-  await mongoose.connect(MONGODB_URI);
-};
+const client = new MongoClient(uri);
+const clientPromise = client.connect();
+
+export default clientPromise;
